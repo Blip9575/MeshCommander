@@ -26,5 +26,14 @@
     "html-minifier": "^4.0.0",
     "jsdom": "^16.4.0",
     "minify-js": "0.0.4"
+  },
+  "devDependencies": {
+    "google-closure-compiler": "^20261216.0.0",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.51.4"
+  },
+  "scripts": {
+    "build:firmware": "node scripts/build-firmware.js",
+    "test": "node scripts/check-build.js"
   }
 }

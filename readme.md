@@ -63,3 +63,14 @@ License
 -------
 
 This software is licensed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## Building the firmware web UI on Linux/macOS/Windows
+
+The Intel AMT firmware build (`Firmware-Large/Medium/Small.gz`, 64 KB per-file flash limit) used to need the Windows-only WebSite Compiler (`websitecompiler/*.wcc`). A Node.js replacement is in `scripts/`:
+
+    npm install
+    npm run build:firmware                          # all variants into dist/ (default minifier: terser)
+    node scripts/build-firmware.js --variant Medium --js closure   # Closure Compiler ADVANCED (smaller)
+    npm test                                        # CI-free checks (add --strict to fail when over the limit)
+
+The script keeps the `###BEGIN###{Feature}` blocks listed for each variant, inlines scripts and CSS, minifies, gzips and prints the size against the limit. It does not yet rename element IDs/CSS or inline images the way the original compiler did, so Medium is currently larger than the committed `output/Firmware-Medium.gz`.
